@@ -1,0 +1,26 @@
+[tool.poetry]
+name = "tap-churnzero"
+version = "0.1.0"
+description = "`tap-churnzero` is a Singer tap for ChurnZero, built with the Meltano Singer SDK."
+readme = "README.md"
+authors = ["Mark Estey"]
+keywords = [
+    "ELT",
+    "ChurnZero",
+]
+license = "Apache-2.0"
+packages = [
+    { include = "tap_churnzero" },
+]
+
+[tool.poetry.dependencies]
+python = "<3.13,>=3.9"
+singer-sdk = "~=0.46"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.scripts]
+# CLI declaration
+tap-churnzero = 'tap_churnzero.tap:TapChurnZero.cli'

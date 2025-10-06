@@ -23,7 +23,7 @@ class ChurnScoreCalculationStream(ChurnZeroStream):
         Property('ChurnScoreId', IntegerType, description="The ID of the Churn Score associated with this calculation."),
         Property('IsActive', BooleanType, description="True if the calculation is deemed active."),
         Property('IsPrimary', BooleanType, description="True if the calculation is primary."),
-        Property('Score', NumberType, description="The calculated Churn Score value."),
+        Property('Score', DecimalType, description="The calculated Churn Score value."),
         Property('Account@odata.navigationLink', StringType, description="References the Account object."),
         Property('ChurnScore@odata.navigationLink', StringType, description="References the ChurnScore object."),
     ).to_dict()

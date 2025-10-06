@@ -14,8 +14,8 @@ packages = [
 ]
 
 [tool.poetry.dependencies]
-python = "<3.13,>=3.9"
-singer-sdk = "~=0.46"
+python = "<3.13,>=3.10"
+singer-sdk = "~=0.50"
 
 [build-system]
 requires = ["poetry-core"]

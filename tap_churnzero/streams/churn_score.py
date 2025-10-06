@@ -10,7 +10,7 @@ class ChurnScoreStream(ChurnZeroStream):
 
     schema = PropertiesList(
         Property('Id', IntegerType, required=True, description="Internal identifier for ChurnZero."),
-        Property('GradingBottom', NumberType, description="The lower-bounds value of the grading scale."),
-        Property('GradingTop', NumberType, description="The higher-bounds value of the grading scale."),
+        Property('GradingBottom', DecimalType, description="The lower-bounds value of the grading scale."),
+        Property('GradingTop', DecimalType, description="The higher-bounds value of the grading scale."),
         Property('Name', StringType, description="The name of the Churn Score."),
     ).to_dict()

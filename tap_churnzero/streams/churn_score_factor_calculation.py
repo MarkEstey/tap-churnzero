@@ -22,7 +22,7 @@ class ChurnScoreFactorCalculationStream(ChurnZeroStream):
         Property('CalculationDay', DateType, required=True, description="The day the calculation was perfromed."),
         Property('ChurnScoreFactorId', IntegerType, description="The ID of the Churn Score Factor associated with this calculation."),
         Property('ChurnScoreId', IntegerType, description="The ID of the Churn Score associated with this calculation."),
-        Property('Score', NumberType, description="The calculated Churn Score Factor value."),
+        Property('Score', DecimalType, description="The calculated Churn Score Factor value."),
         Property('Account@odata.navigationLink', StringType, description="References the Account object."),
         Property('ChurnScore@odata.navigationLink', StringType, description="References the ChurnScore object."),
         Property('ChurnScoreFactor@odata.navigationLink', StringType, description="References the ChurnScoreFactor object."),

@@ -15,7 +15,7 @@ class EventStream(ChurnZeroStream):
         Property('Description', StringType, description="The Event's description."),
         Property('EventDate', DateTimeType, description="The date/time the Event occurred. ISO 8601 formatted string."),
         Property('EventTypeId', IntegerType, description="The Id of the type of Event."),
-        Property('Quantity', NumberType, description="The number of times the Event occurred."),
+        Property('Quantity', DecimalType, description="The number of times the Event occurred."),
         Property('Contact@odata.navigationLink', StringType, description="References the Contact object."),
         Property('Account@odata.navigationLink', StringType, description="References the Account object."),
         Property('EventType@odata.navigationLink', StringType, description="References the EventType object."),

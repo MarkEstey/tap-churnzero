@@ -2,9 +2,9 @@ name: tap-churnzero
 channels:
   - conda-forge
 dependencies:
-  - python==3.12.*
+  - python==3.13.*
   - poetry
   - pip
   - pip:
     - meltano
-    - singer-sdk==0.47.*
+    - singer-sdk==0.53.*

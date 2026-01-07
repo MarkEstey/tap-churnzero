@@ -12,7 +12,7 @@ plugins:
     namespace: tap_churnzero
     pip_url: -e .
     repo: https://github.com/MarkEstey/tap-churnzero
-    maintenance_status: development
+    maintenance_status: active
     capabilities:
     - state
     - catalog

@@ -10,9 +10,10 @@ class JourneyInstanceStream(ChurnZeroStream):
 
     schema = PropertiesList(
         Property('Id', IntegerType, required=True, description="Internal identifier for ChurnZero."),
-        Property('AccountId', IntegerType, description="The Account that this JourneyInstance belongs too."),
-        Property('JourneyId', IntegerType, description="The Journey that this JourneyInstance belongs too."),
-        Property('StartDate', DateTimeType, description="The start date of this JourneyInstance ISO 8601 formatted string."),
+        Property('AccountId', IntegerType, description="The Id of the Account progressing through the Journey; see the Account entity."),
+        Property('JourneyId', IntegerType, description="The Id of the Journey this JourneyInstance is a progression through; see the Journey entity."),
+        Property('Name', StringType, description="The name of this run through the Journey. Set from InstanceName when the run is started through JourneyProgress; otherwise the server generates one."),
+        Property('StartDate', DateTimeType, description="The date the Account entered the Journey for this instance. ISO 8601 formatted string."),
         Property('Account@odata.navigationLink', StringType, description="References the Account object."),
         Property('Journey@odata.navigationLink', StringType, description="References the Journey object."),
     ).to_dict()

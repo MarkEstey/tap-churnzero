@@ -18,12 +18,12 @@ class ChurnScoreCalculationStream(ChurnZeroStream):
 
     schema = PropertiesList(
         Property('Id', IntegerType, required=True, description="Internal identifier for ChurnZero."),
-        Property('AccountId', IntegerType, description="The ID of the Account associated with this calculation."),
-        Property('CalculationDay', DateType, required=True, description="The day the calculation was perfromed."),
-        Property('ChurnScoreId', IntegerType, description="The ID of the Churn Score associated with this calculation."),
-        Property('IsActive', BooleanType, description="True if the calculation is deemed active."),
-        Property('IsPrimary', BooleanType, description="True if the calculation is primary."),
-        Property('Score', DecimalType, description="The calculated Churn Score value."),
+        Property('AccountId', IntegerType, description="The Id of the Account this calculation applies to; see the Account entity."),
+        Property('CalculationDay', DateType, required=True, description="The day (date-only) the calculation was performed. ChurnScores are recalculated nightly, producing one row per Account per ChurnScore per day."),
+        Property('ChurnScoreId', IntegerType, description="The Id of the ChurnScore definition that was calculated; see the ChurnScore entity."),
+        Property('IsActive', BooleanType, description="True if this row is the most recent calculation of this ChurnScore for this Account; earlier calculations remain as history rows with IsActive = false."),
+        Property('IsPrimary', BooleanType, description="True if this calculation is for the Account's primary ChurnScore."),
+        Property('Score', DecimalType, description="The calculated ChurnScore value for the Account, on a 0-100 scale where 0 means low churn risk (healthy) and 100 means high likelihood of churn — lower is healthier."),
         Property('Account@odata.navigationLink', StringType, description="References the Account object."),
         Property('ChurnScore@odata.navigationLink', StringType, description="References the ChurnScore object."),
     ).to_dict()

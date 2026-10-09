@@ -1,7 +1,7 @@
 from requests.auth import HTTPBasicAuth
 from urllib.parse import urlparse, parse_qs
 
-from singer_sdk.helpers._typing import TypeConformanceLevel
+from singer_sdk.helpers.conform import TypeConformanceLevel
 from singer_sdk.pagination import BaseAPIPaginator
 from singer_sdk.streams import RESTStream
 

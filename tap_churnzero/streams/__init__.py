@@ -14,6 +14,11 @@ from tap_churnzero.streams.journey_milestone_progress import JourneyMilestonePro
 from tap_churnzero.streams.journey_milestone_step_progress import JourneyMilestoneStepProgressStream
 from tap_churnzero.streams.journey_milestone_task import JourneyMilestoneTaskStream
 from tap_churnzero.streams.journey_progress import JourneyProgressStream
+from tap_churnzero.streams.meeting import MeetingStream
+from tap_churnzero.streams.meeting_type import MeetingTypeStream
+from tap_churnzero.streams.message import MessageStream
+from tap_churnzero.streams.note import NoteStream
+from tap_churnzero.streams.note_type import NoteTypeStream
 from tap_churnzero.streams.segment import SegmentStream
 from tap_churnzero.streams.segment_column_set import SegmentColumnSetStream
 from tap_churnzero.streams.survey import SurveyStream
@@ -40,6 +45,11 @@ __all__ = [
     'JourneyMilestoneStepProgressStream',
     'JourneyMilestoneTaskStream',
     'JourneyProgressStream',
+    'MeetingStream',
+    'MeetingTypeStream',
+    'MessageStream',
+    'NoteStream',
+    'NoteTypeStream',
     'SegmentStream',
     'SegmentColumnSetStream',
     'SurveyStream',

@@ -10,7 +10,8 @@ class ChurnScoreStream(ChurnZeroStream):
 
     schema = PropertiesList(
         Property('Id', IntegerType, required=True, description="Internal identifier for ChurnZero."),
-        Property('GradingBottom', DecimalType, description="The lower-bounds value of the grading scale."),
-        Property('GradingTop', DecimalType, description="The higher-bounds value of the grading scale."),
-        Property('Name', StringType, description="The name of the Churn Score."),
+        Property('ChurnScoreType', StringType, description="The type of Churn Score: Standard (built from raw signal factors), Composite (built from other ChurnScores used as weighted factors), or Family."),
+        Property('GradingBottom', DecimalType, description="The lower cut point of the red/yellow/green grading scale: calculated scores at or below this value grade green (healthy / low churn risk)."),
+        Property('GradingTop', DecimalType, description="The upper cut point of the red/yellow/green grading scale: scores above GradingBottom and at or below this value grade yellow; scores above this value grade red (high churn risk)."),
+        Property('Name', StringType, description="The name of the Churn Score, as configured by the admin."),
     ).to_dict()

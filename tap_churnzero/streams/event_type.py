@@ -10,5 +10,6 @@ class EventTypeStream(ChurnZeroStream):
 
     schema = PropertiesList(
         Property('Id', IntegerType, required=True, description="Internal identifier for ChurnZero."),
-        Property('Name', StringType, required=True, description="The name of the Event Type."),
+        Property('Name', StringType, description="The display name of the EventType (e.g. Login, Report Exported). Names and aliases are unique within the tenant, and incoming Events are matched to an EventType by this name or one of its aliases; stored references (Events, ChurnScore factors, Segments, Plays) use the EventType's Id."),
+        Property('ProductId', IntegerType, description="The Id of the Product this event type belongs to; see the Product entity. Null when the event type is not assigned to a product."),
     ).to_dict()

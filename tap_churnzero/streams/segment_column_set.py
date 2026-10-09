@@ -11,11 +11,11 @@ class SegmentColumnSetStream(ChurnZeroStream):
 
     schema = PropertiesList(
         Property('Id', IntegerType, required=True, description="Internal identifier for ChurnZero."),
-        Property('Entity', StringType, description="The entity associated with this SegmentColumnSet."),
-        Property('Name', StringType, description="The name of the SegmentSegmentColumnSet."),
+        Property('Entity', StringType, description="The type of record this SegmentColumnSet lays out. Through this API, one of: Account, Contact, Event, Task, or a Custom Table list name (starting with \"CustomList\")."),
+        Property('Name', StringType, description="The name of the SegmentColumnSet."),
         Property('ObjectCreatedDate', DateTimeType, description="The date/time the SegmentColumnSet record was created. ISO 8601 formatted string."),
         Property('ObjectLastModifiedDate', DateTimeType, required=True, description="The date/time the SegmentColumnSet record was last modified. ISO 8601 formatted string."),
-        Property('ShareType', StringType, description="The accessibility of the SegmentColumnSet."),
-        Property('UserAccountId', IntegerType, description="The SegmentColumnSet owner's Id."),
+        Property('ShareType', StringType, description="The sharing scope of this SegmentColumnSet. One of: Private (visible only to the owning user), Domain (shared with users within the owner's purview), or All (available to every user)."),
+        Property('UserAccountId', IntegerType, description="The Id of the UserAccount who owns this SegmentColumnSet; see the UserAccount entity."),
         Property('UserAccount@odata.navigationLink', StringType, description="References the UserAccount object."),
     ).to_dict()

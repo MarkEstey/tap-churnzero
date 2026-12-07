@@ -52,6 +52,17 @@ environment variable is set either in the terminal context or in the `.env` file
 
 ChurnZero uses a username and API key for authentication. To create a new API key, login to the user you wish to use then navigate to the Admin > API Keys page. Provide both the `username` and `api_key` config options to the tap.
 
+### Custom Lists
+
+ChurnZero has custom lists which can be read from the API. In order to configure them to be synced by the tap, create a file `custom_lists.jsonl` that contains a JSON line for each custom list giving the identifer suffix and desired stream name suffix. The identifier will automatically have `CustomList` prepended and the stream name will have `custom_list_` prepended.
+
+For example, to sync `CustomListMyList` as `custom_list_my_list` and `CustomListMyOtherList` as `custom_list_my_other_list` add the following to `custom_lists.jsonl`:
+
+```
+{"stream_name": "my_list",  "identifier": "MyList"}
+{"stream_name": "my_other_list",  "identifier": "MyOtherList"}
+```
+
 ### Stream Type Conformance
 
 This tap offers a configuration to control the level of record conformance to the schema. The default of `root_only` will validate the root level properties defined in the schema and checks that they are the appropriate type before passing the record to the target. This is useful for targets such as databases that expect a well-defined or consistent schema. If there are additional root level properties in the stream such as custom fields, you must configure them manually by adding them to the tap's schema with a validation type otherwise they will be excluded. However if the conformance level is to `none`, the tap does not validate the schema of records recieved from the source and passes them as-is to the target. This is useful for targets that are schemaless (such as `target-jsonl`) or in cases where you want to make sure all records and properties are captured even if the record does not follow the source schema.

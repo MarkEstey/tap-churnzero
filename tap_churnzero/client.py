@@ -47,14 +47,8 @@ class ChurnZeroStream(RESTStream):
 
         if self.replication_key:
             if self.is_timestamp_replication_key:
-                return {
-                    '$filter': f'{self.replication_key} ge {self.get_starting_timestamp(context).isoformat()}',
-                    '$orderby': f'{self.replication_key}'
-                }
+                return {'$filter': f'{self.replication_key} gt {self.get_starting_timestamp(context).isoformat()}'}
             else:
-                return {
-                    '$filter': f'{self.replication_key} ge {self.get_starting_replication_key_value(context)}',
-                    '$orderby': f'{self.replication_key}'
-                }
+                return {'$filter': f'{self.replication_key} gt {self.get_starting_replication_key_value(context)}'}
 
         return {}

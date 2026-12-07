@@ -7,6 +7,7 @@ class EventStream(ChurnZeroStream):
     name = 'event'
     path = '/public/v1/Event'
     primary_keys = ['Id']
+    replication_key = 'EventDate'
 
     schema = PropertiesList(
         Property('Id', IntegerType, required=True, description="Internal identifier for ChurnZero."),

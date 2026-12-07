@@ -1,3 +1,6 @@
+import json
+import os.path
+
 from singer_sdk import Tap
 from singer_sdk.typing import *
 from tap_churnzero.streams import *
@@ -24,37 +27,71 @@ class TapChurnZero(Tap):
     ).to_dict()
 
     def discover_streams(self):
-        return [
+        if os.path.exists('custom_lists.jsonl'):
+            with open('custom_lists.jsonl', 'r') as file:
+                custom_lists = [
+                    json.loads(line)
+                    for line in file.readlines()
+                ]
+            custom_list_streams = [
+                CustomListStream(self, custom_list_stream_name=record['stream_name'], custom_list_identifier=record['identifier'])
+                for record in custom_lists
+            ]
+        else:
+            custom_list_streams = []
+
+        default_streams = [
+            AccountEngagementScoreStream(self),
             AccountStream(self),
-            ChurnScoreStream(self),
+            AgentStream(self),
             ChurnScoreCalculationStream(self),
-            ChurnScoreFactorStream(self),
             ChurnScoreFactorCalculationStream(self),
+            ChurnScoreFactorStream(self),
+            ChurnScoreStream(self),
             ContactStream(self),
+            EngagementInsightStream(self),
+            EngagementTopicStream(self),
             EventStream(self),
             EventTypeStream(self),
-            JourneyStream(self),
             JourneyInstanceStream(self),
-            JourneyMilestoneStream(self),
             JourneyMilestoneAchievementStream(self),
             JourneyMilestoneProgressStream(self),
             JourneyMilestoneStepProgressStream(self),
+            JourneyMilestoneStream(self),
             JourneyMilestoneTaskStream(self),
             JourneyProgressStream(self),
+            JourneyStream(self),
             MeetingStream(self),
             MeetingTypeStream(self),
             MessageStream(self),
             NoteStream(self),
             NoteTypeStream(self),
-            SegmentStream(self),
+            PlayProgressStream(self),
+            PlayStepResultStream(self),
+            PlayStepStream(self),
+            PlayStream(self),
+            ProductStream(self),
+            ProductSubscriptionHistoryStream(self),
             SegmentColumnSetStream(self),
-            SurveyStream(self),
+            SegmentStream(self),
+            SignalStream(self),
+            SuccessPlanAchievementStream(self),
+            SuccessPlanGoalStream(self),
+            SuccessPlanGoalTypeStream(self),
+            SuccessPlanStream(self),
+            SuccessPlanTaskStream(self),
+            SuccessPlanTypeStream(self),
+            SurveyAnswerStream(self),
+            SurveyQuestionStream(self),
             SurveyResponseStream(self),
-            TaskStream(self),
+            SurveyStream(self),
             TaskPriorityStream(self),
             TaskStatusStream(self),
+            TaskStream(self),
             UserAccountStream(self),
         ]
+
+        return default_streams + custom_list_streams
 
 if __name__ == '__main__':
     TapChurnZero.cli()
